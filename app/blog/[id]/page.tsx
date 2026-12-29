@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import JsonLd from "@/components/JsonLd";
 import BlogPost from "@/screens/BlogPost";
-import { type CleveNote, fetchNoteByPath } from "@/lib/cleve";
+import { type CleveNote, decodePath, fetchNoteByPath } from "@/lib/cleve";
 import { absoluteUrl, createMetadata, excerpt } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -12,15 +12,6 @@ type BlogPostPageProps = {
     id: string;
   }>;
 };
-
-/** Next leaves non-ASCII slugs percent-encoded in params. */
-function decodePath(path: string) {
-  try {
-    return decodeURIComponent(path);
-  } catch {
-    return path;
-  }
-}
 
 const postDescription = (note: CleveNote) => note.seoDescription ?? excerpt(note.excerpt);
 
@@ -46,6 +37,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
 }
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
+  // Next leaves non-ASCII slugs percent-encoded in params.
   const path = decodePath((await params).id);
   // Undefined when Cleve can't be reached: the browser then tries again.
   const note = await fetchNoteByPath(path).catch(() => undefined);

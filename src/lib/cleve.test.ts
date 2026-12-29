@@ -61,7 +61,7 @@ describe("fetchNotes", () => {
               Date: "2026-12-01T09:30:00+08:00",
               Category: ["updates"],
               "URL slug": "/blog/New Blog!",
-              "Old slugs": "first-try, /blog/second-try",
+              "Old slugs": "first-try, /blog/second-try, caf%C3%A9, 100%",
               "SEO title": "An SEO title",
               "SEO description": "An SEO description",
             }),
@@ -73,7 +73,7 @@ describe("fetchNotes", () => {
 
     expect((await fetchNotes())[0]).toMatchObject({
       slug: "new-blog",
-      oldSlugs: ["first-try", "second-try"],
+      oldSlugs: ["first-try", "second-try", "café", "100"],
       categories: ["updates"],
       seoTitle: "An SEO title",
       seoDescription: "An SEO description",
@@ -111,6 +111,15 @@ describe("fetchNotes", () => {
     );
 
     expect((await fetchNotes()).map((note) => note.slug)).toEqual(["b", "hi"]);
+  });
+
+  it("doesn't let a slug take another post's id", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(json({ data: [post("b", 20), post("a", 10, { "URL slug": "b" })], nextCursor: null })),
+    );
+
+    expect((await fetchNotes()).map((note) => note.slug)).toEqual(["b", "a"]);
   });
 
   it("throws the API's error message", async () => {
@@ -153,6 +162,16 @@ describe("fetchNoteByPath", () => {
   it("returns null for an unknown path", async () => {
     stubApi();
     expect(await fetchNoteByPath("nope")).toBeNull();
+  });
+
+  it("still opens a post by id when the list fails", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string) =>
+        url.endsWith("/posts/a") ? json({ data: { ...tagged, markdown: "Hello" } }) : json({ error: "Down" }, 500),
+      ),
+    );
+    expect(await fetchNoteByPath("a")).toMatchObject({ id: "a", slug: "a", content: "Hello" });
   });
 
   it("throws when Cleve is down", async () => {

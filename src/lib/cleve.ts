@@ -64,6 +64,15 @@ class CleveApiError extends Error {
 const text = (value: PropertyValue | undefined) =>
   typeof value === "string" ? value.trim() : "";
 
+/** Undoes percent-encoding, as in "caf%C3%A9", leaving malformed text alone. */
+export function decodePath(path: string) {
+  try {
+    return decodeURIComponent(path);
+  } catch {
+    return path;
+  }
+}
+
 /** "/blog/New Blog!" and "new-blog" both become "new-blog". */
 const toSlug = (value: string) =>
   (value.split("/").filter(Boolean).pop() ?? "")
@@ -74,9 +83,9 @@ const toSlug = (value: string) =>
 /** A day ("2027-01-10"), an exact time, or a "start/end" pair of times. */
 function toTimestamp(value: string): number | null {
   const start = value.split("/")[0];
-  // Midday keeps a date without a time on the same day in most time zones.
+  // 10:00 UTC is the same calendar day from Hawaii to New Zealand.
   const time = Date.parse(
-    /^\d{4}-\d{2}-\d{2}$/.test(start) ? `${start}T12:00:00Z` : start,
+    /^\d{4}-\d{2}-\d{2}$/.test(start) ? `${start}T10:00:00Z` : start,
   );
   return Number.isNaN(time) ? null : time;
 }
@@ -90,7 +99,7 @@ function toNote(post: CleveApiPost): CleveNote {
     slug: toSlug(text(properties[PROPERTY.slug])) || post.id,
     oldSlugs: text(properties[PROPERTY.oldSlugs])
       .split(/[\s,]+/)
-      .map(toSlug)
+      .map((slug) => toSlug(decodePath(slug)))
       .filter(Boolean),
     title: post.title,
     excerpt: post.excerpt,
@@ -133,9 +142,11 @@ export async function fetchNotes(): Promise<CleveNote[]> {
     cursor = page.nextCursor;
   } while (cursor);
 
-  // If two posts share a slug, the one published first keeps it.
-  const taken = new Set<string>();
+  // If two posts share a slug, the one published first keeps it. A slug can't
+  // be another post's id, so links by id always reach their own post.
+  const taken = new Set(notes.map((note) => note.id));
   for (const note of [...notes].reverse()) {
+    if (note.slug === note.id) continue;
     if (taken.has(note.slug)) note.slug = note.id;
     taken.add(note.slug);
   }
@@ -168,7 +179,21 @@ export async function fetchNote(id: string): Promise<CleveNote> {
  * Null when there is no such post. Compare `slug` with the path to redirect.
  */
 export async function fetchNoteByPath(path: string): Promise<CleveNote | null> {
-  const notes = await fetchNotes();
+  if (!isBlogEnabled) return null;
+
+  let notes: CleveNote[];
+  try {
+    notes = await fetchNotes();
+  } catch (listError) {
+    // Without the list only ids can be looked up. If that fails too, it's an
+    // outage rather than a missing post.
+    try {
+      return { ...(await fetchNote(path)), slug: path };
+    } catch {
+      throw listError;
+    }
+  }
+
   const match =
     notes.find((note) => note.slug === path) ??
     notes.find((note) => note.id === path) ??
