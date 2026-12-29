@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { notFound, permanentRedirect } from "next/navigation";
 import JsonLd from "@/components/JsonLd";
 import BlogPost from "@/screens/BlogPost";
-import { fetchNote } from "@/lib/cleve";
+import { type CleveNote, fetchNoteByPath } from "@/lib/cleve";
 import { absoluteUrl, createMetadata, excerpt } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -12,38 +13,55 @@ type BlogPostPageProps = {
   }>;
 };
 
+/** Next leaves non-ASCII slugs percent-encoded in params. */
+function decodePath(path: string) {
+  try {
+    return decodeURIComponent(path);
+  } catch {
+    return path;
+  }
+}
+
+const postDescription = (note: CleveNote) => note.seoDescription ?? excerpt(note.excerpt);
+
 export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
-  const { id } = await params;
-  const note = await fetchNote(id).catch(() => null);
+  const path = decodePath((await params).id);
+  const note = await fetchNoteByPath(path).catch(() => null);
 
   if (!note) {
     return createMetadata({
       title: "Writing — Ashvin Praveen",
       description: "Writing by Ashvin Praveen on AI, startups, building, and learning in public.",
-      path: `/blog/${id}`,
+      path: `/blog/${path}`,
       type: "article",
     });
   }
 
   return createMetadata({
-    title: `${note.title || "Untitled"} — Ashvin Praveen`,
-    description: excerpt(note.excerpt),
-    path: `/blog/${id}`,
+    title: `${note.seoTitle || note.title || "Untitled"} — Ashvin Praveen`,
+    description: postDescription(note),
+    path: `/blog/${path}`,
     type: "article",
   });
 }
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
-  const { id } = await params;
-  const note = await fetchNote(id).catch(() => undefined);
+  const path = decodePath((await params).id);
+  // Undefined when Cleve can't be reached: the browser then tries again.
+  const note = await fetchNoteByPath(path).catch(() => undefined);
+
+  if (note === null) notFound();
+  if (note && note.slug !== path) {
+    permanentRedirect(`/blog/${encodeURIComponent(note.slug)}`);
+  }
 
   const postJsonLd = note
     ? {
         "@context": "https://schema.org",
         "@type": "BlogPosting",
         headline: note.title || "Untitled",
-        description: excerpt(note.excerpt),
-        url: absoluteUrl(`/blog/${id}`),
+        description: postDescription(note),
+        url: absoluteUrl(`/blog/${path}`),
         image: absoluteUrl("/og-image.png"),
         datePublished: note.createdAt ? new Date(note.createdAt).toISOString() : undefined,
         dateModified: note.updatedAt ? new Date(note.updatedAt).toISOString() : undefined,
@@ -59,7 +77,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         },
         mainEntityOfPage: {
           "@type": "WebPage",
-          "@id": absoluteUrl(`/blog/${id}`),
+          "@id": absoluteUrl(`/blog/${path}`),
         },
       }
     : null;
@@ -69,7 +87,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       {postJsonLd && (
         <JsonLd id="blog-post-json-ld" data={postJsonLd} />
       )}
-      <BlogPost id={id} initialNote={note} />
+      <BlogPost path={path} initialNote={note} />
     </>
   );
 }

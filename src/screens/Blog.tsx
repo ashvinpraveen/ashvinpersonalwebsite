@@ -82,7 +82,7 @@ const Blog = ({ initialNotes }: BlogProps) => {
               {notes.map((note) => (
                 <li key={note.id}>
                   <Link
-                    href={`/blog/${note.id}`}
+                    href={`/blog/${note.slug}`}
                     className="group block space-y-1"
                   >
                     <h2 className={`text-lg font-medium text-foreground group-hover:text-foreground/70 transition-colors ${heading}`}>
@@ -90,6 +90,9 @@ const Blog = ({ initialNotes }: BlogProps) => {
                     </h2>
                     <div className="flex items-center gap-3 font-mono text-xs text-muted-foreground">
                       <span>{formatNoteDate(note.createdAt)}</span>
+                      {note.categories.length > 0 && (
+                        <span>{note.categories.join(", ")}</span>
+                      )}
                       {viewsMap && viewsMap[note.id] > 0 && (
                         <span className="flex items-center gap-1">
                           <Eye className="h-3 w-3" />

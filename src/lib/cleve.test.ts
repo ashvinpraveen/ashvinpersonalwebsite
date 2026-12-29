@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchNote, fetchNotes } from "./cleve";
+import { fetchNote, fetchNoteByPath, fetchNotes } from "./cleve";
 
-const post = (id: string, day: number) => ({
+const post = (id: string, day: number, properties: Record<string, unknown> = {}) => ({
   id,
   title: `Post ${id}`,
   excerpt: `About ${id}.`,
@@ -9,6 +9,7 @@ const post = (id: string, day: number) => ({
   imageUrl: `https://cleve.ai/@ashvinpraveen/${id}/opengraph-image`,
   publishedAt: `2026-11-${String(day).padStart(2, "0")}T00:00:00.000Z`,
   updatedAt: `2026-11-${String(day).padStart(2, "0")}T12:00:00.000Z`,
+  properties,
   author: { name: "Ashvin Praveen", handle: "ashvinpraveen", imageUrl: null, url: "https://cleve.ai/@ashvinpraveen" },
 });
 
@@ -36,6 +37,9 @@ describe("fetchNotes", () => {
     expect(notes).toEqual([
       {
         id: "b",
+        slug: "b",
+        oldSlugs: [],
+        categories: [],
         title: "Post b",
         excerpt: "About b.",
         content: undefined,
@@ -44,6 +48,69 @@ describe("fetchNotes", () => {
       },
       expect.objectContaining({ id: "a", createdAt: Date.UTC(2026, 10, 10) }),
     ]);
+  });
+
+  it("reads the database properties", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        json({
+          data: [
+            post("a", 20, {
+              Status: "Published",
+              Date: "2026-12-01T09:30:00+08:00",
+              Category: ["updates"],
+              "URL slug": "/blog/New Blog!",
+              "Old slugs": "first-try, /blog/second-try",
+              "SEO title": "An SEO title",
+              "SEO description": "An SEO description",
+            }),
+          ],
+          nextCursor: null,
+        }),
+      ),
+    );
+
+    expect((await fetchNotes())[0]).toMatchObject({
+      slug: "new-blog",
+      oldSlugs: ["first-try", "second-try"],
+      categories: ["updates"],
+      seoTitle: "An SEO title",
+      seoDescription: "An SEO description",
+      createdAt: Date.UTC(2026, 11, 1, 1, 30),
+    });
+  });
+
+  it("sorts by Date, which can be a day or a start and end", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        json({
+          data: [
+            post("old", 20, { Date: "2026-01-10" }),
+            post("undated", 10),
+            post("new", 5, { Date: "2026-12-01T09:00:00Z/2026-12-01T10:00:00Z" }),
+          ],
+          nextCursor: null,
+        }),
+      ),
+    );
+
+    const notes = await fetchNotes();
+
+    expect(notes.map((note) => note.id)).toEqual(["new", "undated", "old"]);
+    expect(notes[0].createdAt).toBe(Date.UTC(2026, 11, 1, 9));
+  });
+
+  it("gives a shared slug to the post published first", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        json({ data: [post("b", 20, { "URL slug": "hi" }), post("a", 10, { "URL slug": "hi" })], nextCursor: null }),
+      ),
+    );
+
+    expect((await fetchNotes()).map((note) => note.slug)).toEqual(["b", "hi"]);
   });
 
   it("throws the API's error message", async () => {
@@ -62,5 +129,34 @@ describe("fetchNote", () => {
 
     expect(fetchMock).toHaveBeenCalledWith("https://app.cleve.ai/api/v1/sites/ashvinpraveen/posts/a");
     expect(note).toMatchObject({ id: "a", title: "Post a", content: "Hello **there**." });
+  });
+});
+
+describe("fetchNoteByPath", () => {
+  const tagged = post("a", 10, { "URL slug": "current", "Old slugs": "before" });
+
+  const stubApi = () =>
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string) => {
+        if (url.includes("/posts?")) return json({ data: [tagged], nextCursor: null });
+        if (url.endsWith("/posts/a")) return json({ data: { ...tagged, markdown: "Hello" } });
+        return json({ error: "Post not found" }, 404);
+      }),
+    );
+
+  it.each(["current", "a", "before"])("finds a post by %s", async (path) => {
+    stubApi();
+    expect(await fetchNoteByPath(path)).toMatchObject({ id: "a", slug: "current", content: "Hello" });
+  });
+
+  it("returns null for an unknown path", async () => {
+    stubApi();
+    expect(await fetchNoteByPath("nope")).toBeNull();
+  });
+
+  it("throws when Cleve is down", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(json({ error: "Down" }, 500)));
+    await expect(fetchNoteByPath("current")).rejects.toThrow("Down");
   });
 });

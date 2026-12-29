@@ -32,7 +32,7 @@ export default async function BlogPage() {
     blogPost: notes?.slice(0, 10).map((note) => ({
       "@type": "BlogPosting",
       headline: note.title || "Untitled",
-      url: absoluteUrl(`/blog/${note.id}`),
+      url: absoluteUrl(`/blog/${note.slug}`),
       datePublished: note.createdAt ? new Date(note.createdAt).toISOString() : undefined,
       dateModified: note.updatedAt ? new Date(note.updatedAt).toISOString() : undefined,
     })),

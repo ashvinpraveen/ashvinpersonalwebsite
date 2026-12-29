@@ -45,7 +45,7 @@ const WritingSection = () => {
         {!isLoading && !isError && posts.map((post) => (
           <Link
             key={post.id}
-            href={`/blog/${post.id}`}
+            href={`/blog/${post.slug}`}
             className="group flex items-start justify-between gap-4 rounded-2xl bg-muted/50 p-6 transition-colors hover:bg-muted/70"
           >
             <div>
