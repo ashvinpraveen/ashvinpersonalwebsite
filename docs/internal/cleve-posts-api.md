@@ -13,7 +13,7 @@ GET https://app.cleve.ai/api/v1/sites/ashvinpraveen/rss
 ```
 
 - The list is newest published first. `fetchNotes` follows `nextCursor` until it is `null`, 50 posts at a time.
-- A post has `id`, `title`, `excerpt`, `url`, `imageUrl`, `publishedAt` and `updatedAt` (ISO strings) and `author`. A single post also has `markdown`: the body without the title heading, which `RichMarkdown` renders.
+- A post has `id`, `title`, `excerpt`, `url`, `imageUrl`, `publishedAt` and `updatedAt` (ISO strings) and `author`. A single post also has `markdown`: the body without the title heading, which `RichMarkdown` renders. Cleve writes an embedded YouTube video as `:::youtube {src="…"} :::`, which `src/lib/videoEmbeds.ts` turns into a player.
 - Responses are cached for five minutes on Cleve's CDN, so an edit in Cleve shows on the site within about five minutes.
 - Full reference: https://docs.cleve.ai/developers/api#published-posts
 
