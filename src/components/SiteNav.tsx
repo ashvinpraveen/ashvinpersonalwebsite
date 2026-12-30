@@ -2,8 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { isBlogEnabled, isMusicEnabled, isPostcardsEnabled } from "@/lib/features";
 
 type SiteNavProps = {
@@ -11,19 +17,17 @@ type SiteNavProps = {
 };
 
 const navLinks = [
-  { href: "/music", label: "Music" },
-  { href: "/startup", label: "Startup game" },
-  { href: "/diary", label: "Diary" },
-  { href: "/postcards", label: "Postcards" },
-  { href: "/resources", label: "Resources" },
-  { href: "/brand", label: "Brand" },
-  { href: "/blog", label: "Writing" },
-].filter((link) => {
-  if (link.href === "/blog") return isBlogEnabled;
-  if (link.href === "/postcards") return isPostcardsEnabled;
-  if (link.href === "/music") return isMusicEnabled;
-  return true;
-});
+  { href: "/blog", label: "Writing", enabled: isBlogEnabled },
+  { href: "/resources", label: "Resources", enabled: true },
+  { href: "/brand", label: "Brand", enabled: true },
+].filter((link) => link.enabled);
+
+const playgroundLinks = [
+  { href: "/music", label: "Music", enabled: isMusicEnabled },
+  { href: "/startup", label: "Startup game", enabled: true },
+  { href: "/diary", label: "Diary", enabled: true },
+  { href: "/postcards", label: "Postcards", enabled: isPostcardsEnabled },
+].filter((link) => link.enabled);
 
 const SiteNav = ({ variant = "dark" }: SiteNavProps) => {
   const navRef = useRef<HTMLElement>(null);
@@ -68,6 +72,9 @@ const SiteNav = ({ variant = "dark" }: SiteNavProps) => {
     : onDiary
       ? "bg-black/10 backdrop-blur-[2px]"
     : "";
+  const mobileLinkClass = onDiary
+    ? "text-[#e2d4b8]/65 hover:text-[#f5ead0]"
+    : "text-muted-foreground hover:text-foreground dark:text-white/70 dark:hover:text-white";
   const mobilePanelClass = onDiary
     ? "border-[#e2d4b8]/10 bg-[#120c08]/95 text-[#f5ead0]"
     : onHero
@@ -87,6 +94,33 @@ const SiteNav = ({ variant = "dark" }: SiteNavProps) => {
               {link.label}
             </Link>
           ))}
+          <DropdownMenu modal={false}>
+            <DropdownMenuTrigger
+              className={`group flex items-center gap-1 rounded-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${linkClass}`}
+            >
+              Playground
+              <ChevronDown
+                size={12}
+                aria-hidden="true"
+                className="transition-transform group-data-[state=open]:rotate-180"
+              />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent
+              align="end"
+              sideOffset={10}
+              className={`z-[70] min-w-40 rounded-lg font-mono ${onDiary ? "border-[#e2d4b8]/10 bg-[#120c08] text-[#f5ead0]" : "border-border/50"}`}
+            >
+              {playgroundLinks.map((link) => (
+                <DropdownMenuItem
+                  key={link.href}
+                  asChild
+                  className={`cursor-pointer px-3 py-2 text-xs ${onDiary ? "focus:bg-[#e2d4b8]/10 focus:text-[#f5ead0]" : ""}`}
+                >
+                  <Link href={link.href}>{link.label}</Link>
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
           <ThemeToggle className={`transition-colors ${linkClass}`} />
         </div>
         <button
@@ -110,16 +144,31 @@ const SiteNav = ({ variant = "dark" }: SiteNavProps) => {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`transition-colors ${
-                  onDiary
-                    ? "text-[#e2d4b8]/65 hover:text-[#f5ead0]"
-                    : "text-muted-foreground hover:text-foreground dark:text-white/70 dark:hover:text-white"
-                }`}
+                className={`transition-colors ${mobileLinkClass}`}
                 onClick={() => setMenuOpen(false)}
               >
                 {link.label}
               </Link>
             ))}
+            <div
+              role="group"
+              aria-labelledby="mobile-playground-label"
+              className={`flex flex-col gap-4 border-t pt-4 ${onDiary ? "border-[#e2d4b8]/10" : "border-border/50"}`}
+            >
+              <p id="mobile-playground-label" className="text-xs opacity-60">
+                Playground
+              </p>
+              {playgroundLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`transition-colors ${mobileLinkClass}`}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
             <div
               className={`flex items-center justify-between border-t pt-4 ${
                 onDiary
@@ -129,11 +178,7 @@ const SiteNav = ({ variant = "dark" }: SiteNavProps) => {
             >
               <span>Theme</span>
               <ThemeToggle
-                className={
-                  onDiary
-                    ? "text-[#e2d4b8]/65 hover:text-[#f5ead0]"
-                    : "text-muted-foreground hover:text-foreground dark:text-white/70 dark:hover:text-white"
-                }
+                className={mobileLinkClass}
               />
             </div>
           </div>
