@@ -4,10 +4,20 @@ import "@/index.css";
 import { fontClassName } from "@/lib/fonts.generated";
 import { createMetadata, homeDescription, homeTitle } from "@/lib/seo";
 
-export const metadata: Metadata = createMetadata({
-  title: homeTitle,
-  description: homeDescription,
-});
+export const metadata: Metadata = {
+  ...createMetadata({
+    title: homeTitle,
+    description: homeDescription,
+  }),
+  // Bump the version when the icons change, because browsers cache them for a long time.
+  icons: {
+    icon: [
+      { url: "/favicon.ico?v=2", sizes: "16x16 32x32 48x48" },
+      { url: "/favicon.png?v=2", type: "image/png", sizes: "256x256" },
+    ],
+    apple: "/apple-touch-icon.png?v=2",
+  },
+};
 
 export const viewport: Viewport = {
   width: "device-width",
