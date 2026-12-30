@@ -223,6 +223,20 @@ For example, if your Cleve page is `https://cleve.ai/@janedoe`, use `janedoe`.
 
 That's all the blog needs. Run `npm run dev`, open `http://localhost:8080/blog`, and your posts are there.
 
+### Optional: Keep Your Posts in a Cleve Database
+
+Put your posts in a [Cleve database](https://docs.cleve.ai/features/databases) to control how each one appears. The blog reads these properties, by these exact names. All of them are optional:
+
+| Property | What the blog does with it |
+| --- | --- |
+| `URL slug` | The post's address: `new-blog` gives `/blog/new-blog`. Without one, the address uses the post's id. |
+| `Old slugs` | Earlier slugs, separated by commas or spaces. They redirect to the current one. |
+| `Date` | The date shown and sorted by. Without one, it's the day you published. |
+| `Category` | Shown next to the date. |
+| `SEO title`, `SEO description` | The page title and description for search engines and link previews. Without them, the title and opening words. |
+
+A post shows on the blog when it's **published to your profile**. A `Status` property doesn't publish or hide anything.
+
 ### Step 3: Set Up Convex (Optional)
 
 [Convex](https://convex.dev) is the backend for the site's other features: post view counts, AI chat, postcards, run club and admin. It's free for personal use. Skip this step if you don't need those yet.
@@ -511,7 +525,7 @@ When you publish a new note on Cleve:
 - The homepage writing section updates
 - The `/blog` page shows the new post
 - The activity heatmap gets a new green square
-- The post is available at `/blog/:id` with full SEO metadata
+- The post is available at `/blog/:slug` (or `/blog/:id` without a slug) with full SEO metadata
 
 No redeploy needed. Just write and publish.
 

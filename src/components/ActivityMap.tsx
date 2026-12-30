@@ -383,9 +383,9 @@ const ActivityMap = ({ notes }: ActivityMapProps) => {
             )}
           </div>
 
-          {panelNote && (
+          {selectedNote && (
             <Link
-              href={`/blog/${panelNote.id}`}
+              href={`/blog/${selectedNote.slug}`}
               className="border-t border-border/40 px-6 py-4 font-mono text-sm text-muted-foreground hover:text-foreground underline-offset-4 transition-colors"
             >
               Open full post →

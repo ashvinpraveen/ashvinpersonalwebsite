@@ -59,7 +59,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const notes = await fetchNotes().catch(() => []);
   const postRoutes = notes.map((note) => ({
-    url: absoluteUrl(`/blog/${note.id}`),
+    url: absoluteUrl(`/blog/${note.slug}`),
     lastModified: note.updatedAt || note.createdAt ? new Date(note.updatedAt ?? note.createdAt ?? now) : now,
     changeFrequency: "weekly" as const,
     priority: 0.8,
