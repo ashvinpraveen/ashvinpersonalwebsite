@@ -2,6 +2,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeRaw from "rehype-raw";
 import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
+import { embedVideos } from "@/lib/videoEmbeds";
 
 type RichMarkdownProps = {
   children: string;
@@ -85,7 +86,7 @@ const RichMarkdown = ({ children }: RichMarkdownProps) => (
       ),
     }}
   >
-    {children}
+    {embedVideos(children)}
   </ReactMarkdown>
 );
 
