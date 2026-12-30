@@ -32,6 +32,8 @@ const photos = [
     downloadName: "ashvin-praveen-portrait-three-quarter.png",
     label: "Three-quarter portrait",
     alt: "Ashvin Praveen smiling in a closer three-quarter-length portrait, hands in his pockets, wearing a black button-up shirt with rolled sleeves and beige chinos against a light grey backdrop.",
+    width: 1023,
+    height: 1537,
   },
   {
     src: "/brand/ashvin-praveen-portrait-full-length.webp",
@@ -39,6 +41,44 @@ const photos = [
     downloadName: "ashvin-praveen-portrait-full-length.png",
     label: "Full-length portrait",
     alt: "Ashvin Praveen smiling in a wider full-length portrait, hands in his pockets, wearing a black button-up shirt with rolled sleeves and beige chinos against a light grey backdrop.",
+    width: 1023,
+    height: 1537,
+  },
+  {
+    src: "/brand/ashvin-praveen-headshot-glasses.webp",
+    downloadHref: "/brand/ashvin-praveen-headshot-glasses.jpg",
+    downloadName: "ashvin-praveen-headshot-glasses.jpg",
+    label: "Headshot, with glasses",
+    alt: "Ashvin Praveen smiling in a head-and-shoulders portrait, wearing glasses and a black button-up shirt.",
+    width: 1200,
+    height: 800,
+  },
+  {
+    src: "/brand/ashvin-praveen-headshot.webp",
+    downloadHref: "/brand/ashvin-praveen-headshot.jpg",
+    downloadName: "ashvin-praveen-headshot.jpg",
+    label: "Headshot, no glasses",
+    alt: "Ashvin Praveen smiling in a head-and-shoulders portrait, wearing a black button-up shirt, with a green plant behind him.",
+    width: 1200,
+    height: 800,
+  },
+  {
+    src: "/brand/ashvin-praveen-speaking-ai-olympics.webp",
+    downloadHref: "/brand/ashvin-praveen-speaking-ai-olympics.jpg",
+    downloadName: "ashvin-praveen-speaking-ai-olympics.jpg",
+    label: "Speaking, AI Model Olympics",
+    alt: "Ashvin Praveen gesturing with both hands while speaking on stage, wearing glasses, a black shirt and an event lanyard.",
+    width: 1200,
+    height: 800,
+  },
+  {
+    src: "/brand/ashvin-praveen-speaking-underdog.webp",
+    downloadHref: "/brand/ashvin-praveen-speaking-underdog.jpg",
+    downloadName: "ashvin-praveen-speaking-underdog.jpg",
+    label: "Speaking, Underdog Conference",
+    alt: "Ashvin Praveen speaking into a handheld microphone and pointing up, in front of a blue slide.",
+    width: 1200,
+    height: 800,
   },
 ] as const;
 
@@ -249,8 +289,8 @@ const Brand = () => {
                     <Image
                       src={photo.src}
                       alt={photo.alt}
-                      width={1023}
-                      height={1537}
+                      width={photo.width}
+                      height={photo.height}
                       sizes="(min-width: 768px) 22rem, calc(100vw - 3rem)"
                       className="h-auto w-full rounded-2xl"
                     />

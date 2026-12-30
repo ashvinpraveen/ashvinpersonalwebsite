@@ -6,6 +6,7 @@ import HeroSection from "@/components/HeroSection";
 import StatsSection from "@/components/StatsSection";
 import AboutSection from "@/components/AboutSection";
 import WorkSection from "@/components/WorkSection";
+import TeachingSection from "@/components/TeachingSection";
 import WritingSection from "@/components/WritingSection";
 
 import ContactSection from "@/components/ContactSection";
@@ -20,6 +21,7 @@ const Index = () => {
       <StatsSection />
       <main className={`${pageShellClassName} pt-12`}>
         <WorkSection />
+        <TeachingSection />
         <AboutSection />
         {isBlogEnabled ? <WritingSection /> : null}
 
