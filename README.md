@@ -378,7 +378,7 @@ If this is your first push, Git might ask you to log in. Follow the prompts.
    - `NEXT_PUBLIC_CLEVE_HANDLE`: your Cleve handle, for the blog
    - `NEXT_PUBLIC_CONVEX_URL`: your Convex cloud URL, if you use Convex
    - `NEXT_PUBLIC_CONVEX_SITE_URL`: your Convex site URL (the one ending in `.convex.site`), if you use Convex
-   - `CONVEX_DEPLOY_KEY`: optional, Production only. With it, every production deploy also deploys your Convex functions, so you don't need to run `npx convex deploy` again. Generate a production deploy key in the Convex dashboard, in your production deployment's settings
+   - `CONVEX_DEPLOY_KEY`: optional. With it, Vercel also deploys your Convex functions, so you don't need to run `npx convex deploy` again. Generate a production deploy key in your production deployment's settings in the Convex dashboard and add it for Production only. For previews, generate a preview deploy key in the project settings and add it for Preview only. Each branch then gets its own empty Convex backend
    - Optional feature flags such as `NEXT_PUBLIC_ENABLE_BLOG=false` if you want to ship without a service-backed feature
 6. Click **Deploy**
 
