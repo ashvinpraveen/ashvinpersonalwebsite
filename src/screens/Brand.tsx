@@ -27,24 +27,6 @@ const mcIntro =
 
 const photos = [
   {
-    src: "/brand/ashvin-praveen-portrait-three-quarter.webp",
-    downloadHref: "/brand/ashvin-praveen-portrait-three-quarter.png",
-    downloadName: "ashvin-praveen-portrait-three-quarter.png",
-    label: "Three-quarter portrait",
-    alt: "Ashvin Praveen smiling in a closer three-quarter-length portrait, hands in his pockets, wearing a black button-up shirt with rolled sleeves and beige chinos against a light grey backdrop.",
-    width: 1023,
-    height: 1537,
-  },
-  {
-    src: "/brand/ashvin-praveen-portrait-full-length.webp",
-    downloadHref: "/brand/ashvin-praveen-portrait-full-length.png",
-    downloadName: "ashvin-praveen-portrait-full-length.png",
-    label: "Full-length portrait",
-    alt: "Ashvin Praveen smiling in a wider full-length portrait, hands in his pockets, wearing a black button-up shirt with rolled sleeves and beige chinos against a light grey backdrop.",
-    width: 1023,
-    height: 1537,
-  },
-  {
     src: "/brand/ashvin-praveen-headshot-glasses.webp",
     downloadHref: "/brand/ashvin-praveen-headshot-glasses.jpg",
     downloadName: "ashvin-praveen-headshot-glasses.jpg",
@@ -256,34 +238,15 @@ const Brand = () => {
       <main className={`${pageShellClassName} pt-24`}>
         <div className={contentColumnClassName}>
           <p className={`${monoLabel} mb-3`}>Press kit</p>
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-6">
-            <div className="max-w-md lg:max-w-[22rem] lg:pb-3">
-              <h1 className={`mb-3 text-3xl font-bold md:text-4xl ${heading}`}>Ashvin Praveen</h1>
-              <p className="text-base leading-relaxed text-muted-foreground">{heroIntro}</p>
-            </div>
-            <div className="flex shrink-0 items-end justify-center gap-1 sm:justify-start lg:justify-end">
-              <Image
-                src="/brand/ashvin-praveen-cutout-three-quarter.webp"
-                alt="Ashvin Praveen smiling in a closer portrait, hands in his pockets, wearing a black button-up shirt with rolled sleeves and beige chinos."
-                width={812}
-                height={1477}
-                priority
-                className="h-72 w-auto sm:h-80 lg:h-[22rem]"
-              />
-              <Image
-                src="/brand/ashvin-praveen-cutout-full-length.webp"
-                alt="Ashvin Praveen smiling in a wider portrait, hands in his pockets, wearing a black button-up shirt with rolled sleeves and beige chinos."
-                width={586}
-                height={1239}
-                className="h-64 w-auto sm:h-72 lg:h-80"
-              />
-            </div>
+          <div className="max-w-md">
+            <h1 className={`mb-3 text-3xl font-bold md:text-4xl ${heading}`}>Ashvin Praveen</h1>
+            <p className="text-base leading-relaxed text-muted-foreground">{heroIntro}</p>
           </div>
 
           <div className="mt-10">
             <p className="mb-4 text-sm text-muted-foreground">Photos for speaker and press use.</p>
             <ul className="grid list-none gap-8 md:grid-cols-2">
-              {photos.map((photo) => (
+              {photos.map((photo, index) => (
                 <li key={photo.downloadHref}>
                   <figure>
                     <Image
@@ -291,6 +254,7 @@ const Brand = () => {
                       alt={photo.alt}
                       width={photo.width}
                       height={photo.height}
+                      priority={index < 2}
                       sizes="(min-width: 768px) 22rem, calc(100vw - 3rem)"
                       className="h-auto w-full rounded-2xl"
                     />
