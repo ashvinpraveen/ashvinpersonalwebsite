@@ -10,7 +10,7 @@ export const metadata: Metadata = createMetadata({
   title,
   description,
   path: "/startup",
-  image: "/og-startup.png",
+  image: "/og-startup.png?v=2",
   imageAlt: "Startup Simulator — grow a pixel-art startup by managing marketing, product, and sales",
 });
 

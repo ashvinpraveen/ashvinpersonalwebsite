@@ -54,7 +54,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         headline: note.title || "Untitled",
         description: postDescription(note),
         url: absoluteUrl(`/blog/${path}`),
-        image: absoluteUrl("/og-image.png"),
+        image: absoluteUrl("/og-image.png?v=2"),
         datePublished: note.createdAt ? new Date(note.createdAt).toISOString() : undefined,
         dateModified: note.updatedAt ? new Date(note.updatedAt).toISOString() : undefined,
         author: {
