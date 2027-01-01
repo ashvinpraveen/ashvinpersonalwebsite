@@ -27,20 +27,20 @@ const mcIntro =
 
 const photos = [
   {
-    src: "/brand/ashvin-praveen-headshot-glasses.webp",
-    downloadHref: "/brand/ashvin-praveen-headshot-glasses.jpg",
-    downloadName: "ashvin-praveen-headshot-glasses.jpg",
-    label: "Headshot, with glasses",
-    alt: "Ashvin Praveen smiling in a head-and-shoulders portrait, wearing glasses and a black button-up shirt.",
-    width: 1200,
-    height: 800,
-  },
-  {
     src: "/brand/ashvin-praveen-headshot.webp",
     downloadHref: "/brand/ashvin-praveen-headshot.jpg",
     downloadName: "ashvin-praveen-headshot.jpg",
     label: "Headshot, no glasses",
     alt: "Ashvin Praveen smiling in a head-and-shoulders portrait, wearing a black button-up shirt, with a green plant behind him.",
+    width: 1200,
+    height: 800,
+  },
+  {
+    src: "/brand/ashvin-praveen-seated.webp",
+    downloadHref: "/brand/ashvin-praveen-seated.jpg",
+    downloadName: "ashvin-praveen-seated.jpg",
+    label: "Seated portrait, with glasses",
+    alt: "Ashvin Praveen smiling in a bright room, seated and leaning forward with hands clasped, wearing glasses and a black button-up shirt.",
     width: 1200,
     height: 800,
   },

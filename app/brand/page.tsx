@@ -28,7 +28,7 @@ export default function BrandPage() {
       url: absoluteUrl("/"),
       image: [
         absoluteUrl("/brand/ashvin-praveen-headshot.jpg"),
-        absoluteUrl("/brand/ashvin-praveen-headshot-glasses.jpg"),
+        absoluteUrl("/brand/ashvin-praveen-seated.jpg"),
       ],
     },
   };
