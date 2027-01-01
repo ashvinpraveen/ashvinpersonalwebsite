@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const SITE_URL = "https://ashvinpraveen.com";
 export const SITE_NAME = "Ashvin Praveen";
-export const DEFAULT_OG_IMAGE = "/og-image.png";
+export const DEFAULT_OG_IMAGE = "/og-image.png?v=2";
 
 export const homeTitle = "Ashvin Praveen — Co-founder & CEO of Cleve.ai";
 export const homeDescription =

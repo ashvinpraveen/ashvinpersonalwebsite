@@ -12,7 +12,7 @@ export const metadata: Metadata = createMetadata({
   title,
   description,
   path: "/brand",
-  image: "/og-brand.png",
+  image: "/og-brand.png?v=2",
   imageAlt: "Speaker and press kit for Ashvin Praveen.",
 });
 
