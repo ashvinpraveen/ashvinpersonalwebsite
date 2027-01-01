@@ -1,86 +1,19 @@
 import Image from "next/image";
+import BioPicker from "@/components/BioPicker";
 import CopyTextButton from "@/components/CopyTextButton";
 import Footer from "@/components/Footer";
+import PhotoGallery from "@/components/PhotoGallery";
 import SiteNav from "@/components/SiteNav";
 import BrandGuidelines from "@/components/BrandGuidelines";
+import { pressPhotos } from "@/lib/brand-photos";
 import { contentColumnClassName, pageShellClassName } from "@/lib/layout";
 import { heading, linkPrimary, monoLabel } from "@/lib/styles";
 
 const heroIntro =
   "Co-founder and CEO of Cleve, helping entrepreneurs and professionals turn raw ideas into content.";
 
-const shortBio =
-  "Ashvin Praveen is Co-founder & CEO of Cleve, a fast-growing Malaysian AI startup helping entrepreneurs and professionals transform their raw ideas into content that amplifies their message. Cleve has 40,000+ users and is used in 100+ countries.";
-
-const fullBio = `${shortBio}
-
-Ashvin has worked with numerous founders, C-suites and creators to build their personal brands and drive their message. As Co-founder & CEO of Cleve, he focuses on building world class AI applications. He is Director of the National AI Competition (NAIC) 2026, run by Rakan Tutor with Sunway University.
-
-Ashvin is known for his insights on the future of AI and the capabilities of the technologies as well as what we can do to fully leverage AI in improving our productivity and capabilities. He and his team are experimenting daily at the cutting edge of AI and regularly share insights on social media about their learnings.
-
-On stage, Ashvin speaks passionately about AI's role in creativity, the future of personal branding, and the messy realities of entrepreneurship.
-
-When he's not building Cleve, Ashvin enjoys exploring different creative formats, from performing music and producing videos, to vibe coding and tinkering with the latest tech.`;
-
 const mcIntro =
   "Ashvin Praveen, CEO & Co-founder of Cleve.ai, working on building an AI second brain for people and teams, where AI agents can execute planning, research and writing tasks with specific context.";
-
-const photos = [
-  {
-    src: "/brand/ashvin-praveen-portrait-three-quarter.webp",
-    downloadHref: "/brand/ashvin-praveen-portrait-three-quarter.png",
-    downloadName: "ashvin-praveen-portrait-three-quarter.png",
-    label: "Three-quarter portrait",
-    alt: "Ashvin Praveen smiling in a closer three-quarter-length portrait, hands in his pockets, wearing a black button-up shirt with rolled sleeves and beige chinos against a light grey backdrop.",
-    width: 1023,
-    height: 1537,
-  },
-  {
-    src: "/brand/ashvin-praveen-portrait-full-length.webp",
-    downloadHref: "/brand/ashvin-praveen-portrait-full-length.png",
-    downloadName: "ashvin-praveen-portrait-full-length.png",
-    label: "Full-length portrait",
-    alt: "Ashvin Praveen smiling in a wider full-length portrait, hands in his pockets, wearing a black button-up shirt with rolled sleeves and beige chinos against a light grey backdrop.",
-    width: 1023,
-    height: 1537,
-  },
-  {
-    src: "/brand/ashvin-praveen-headshot-glasses.webp",
-    downloadHref: "/brand/ashvin-praveen-headshot-glasses.jpg",
-    downloadName: "ashvin-praveen-headshot-glasses.jpg",
-    label: "Headshot, with glasses",
-    alt: "Ashvin Praveen smiling in a head-and-shoulders portrait, wearing glasses and a black button-up shirt.",
-    width: 1200,
-    height: 800,
-  },
-  {
-    src: "/brand/ashvin-praveen-headshot.webp",
-    downloadHref: "/brand/ashvin-praveen-headshot.jpg",
-    downloadName: "ashvin-praveen-headshot.jpg",
-    label: "Headshot, no glasses",
-    alt: "Ashvin Praveen smiling in a head-and-shoulders portrait, wearing a black button-up shirt, with a green plant behind him.",
-    width: 1200,
-    height: 800,
-  },
-  {
-    src: "/brand/ashvin-praveen-speaking-ai-olympics.webp",
-    downloadHref: "/brand/ashvin-praveen-speaking-ai-olympics.jpg",
-    downloadName: "ashvin-praveen-speaking-ai-olympics.jpg",
-    label: "Speaking, AI Model Olympics",
-    alt: "Ashvin Praveen gesturing with both hands while speaking on stage, wearing glasses, a black shirt and an event lanyard.",
-    width: 1200,
-    height: 800,
-  },
-  {
-    src: "/brand/ashvin-praveen-speaking-underdog.webp",
-    downloadHref: "/brand/ashvin-praveen-speaking-underdog.jpg",
-    downloadName: "ashvin-praveen-speaking-underdog.jpg",
-    label: "Speaking, Underdog Conference",
-    alt: "Ashvin Praveen speaking into a handheld microphone and pointing up, in front of a blue slide.",
-    width: 1200,
-    height: 800,
-  },
-] as const;
 
 const cleveLogos = [
   {
@@ -195,7 +128,8 @@ const appearances = [
 
 const roles = [
   "Co-founder & CEO, Cleve (Dec 2023 to present), Kuala Lumpur. Backed by Antler.",
-  "Director of the National AI Competition (NAIC) 2026, run by Rakan Tutor with Sunway University. Rakan Tutor is an NGO he is part of.",
+  "Director of the National AI Competition (NAIC) 2026, Malaysia's largest national AI competition for youth, run by Rakan Tutor with Sunway University. Rakan Tutor is an NGO he is part of.",
+  "A founding member and resident, Malaysian.ai.",
   "Founder in Residence, Antler (Oct to Dec 2023). Selected for Antler's MY1 cohort, and one of seven teams Antler funded from that cohort.",
   "Co-founder & CMO, whacked (2020 to 2023), helping entrepreneurs and founders grow their digital influence and become business thought leaders.",
 ];
@@ -256,34 +190,15 @@ const Brand = () => {
       <main className={`${pageShellClassName} pt-24`}>
         <div className={contentColumnClassName}>
           <p className={`${monoLabel} mb-3`}>Press kit</p>
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-6">
-            <div className="max-w-md lg:max-w-[22rem] lg:pb-3">
-              <h1 className={`mb-3 text-3xl font-bold md:text-4xl ${heading}`}>Ashvin Praveen</h1>
-              <p className="text-base leading-relaxed text-muted-foreground">{heroIntro}</p>
-            </div>
-            <div className="flex shrink-0 items-end justify-center gap-1 sm:justify-start lg:justify-end">
-              <Image
-                src="/brand/ashvin-praveen-cutout-three-quarter.webp"
-                alt="Ashvin Praveen smiling in a closer portrait, hands in his pockets, wearing a black button-up shirt with rolled sleeves and beige chinos."
-                width={812}
-                height={1477}
-                priority
-                className="h-72 w-auto sm:h-80 lg:h-[22rem]"
-              />
-              <Image
-                src="/brand/ashvin-praveen-cutout-full-length.webp"
-                alt="Ashvin Praveen smiling in a wider portrait, hands in his pockets, wearing a black button-up shirt with rolled sleeves and beige chinos."
-                width={586}
-                height={1239}
-                className="h-64 w-auto sm:h-72 lg:h-80"
-              />
-            </div>
+          <div className="max-w-md">
+            <h1 className={`mb-3 text-3xl font-bold md:text-4xl ${heading}`}>Ashvin Praveen</h1>
+            <p className="text-base leading-relaxed text-muted-foreground">{heroIntro}</p>
           </div>
 
           <div className="mt-10">
             <p className="mb-4 text-sm text-muted-foreground">Photos for speaker and press use.</p>
             <ul className="grid list-none gap-8 md:grid-cols-2">
-              {photos.map((photo) => (
+              {pressPhotos.map((photo, index) => (
                 <li key={photo.downloadHref}>
                   <figure>
                     <Image
@@ -291,6 +206,8 @@ const Brand = () => {
                       alt={photo.alt}
                       width={photo.width}
                       height={photo.height}
+                      priority={index < 2}
+                      unoptimized
                       sizes="(min-width: 768px) 22rem, calc(100vw - 3rem)"
                       className="h-auto w-full rounded-2xl"
                     />
@@ -357,8 +274,7 @@ const Brand = () => {
             <h2 id="bios-heading" className={sectionTitleClass}>
               Bios
             </h2>
-            <CopyBlock title="Short bio" text={shortBio} name="short bio" />
-            <CopyBlock title="Full bio" text={fullBio} name="full bio" />
+            <BioPicker />
           </section>
 
           <section className="mt-14" aria-labelledby="intro-heading">
@@ -369,6 +285,8 @@ const Brand = () => {
               <CopyBlock title="Moderator intro" text={mcIntro} name="MC intro" />
             </div>
           </section>
+
+          <PhotoGallery />
 
           <section className="mt-14 space-y-8" aria-labelledby="talks-heading">
             <h2 id="talks-heading" className={sectionTitleClass}>

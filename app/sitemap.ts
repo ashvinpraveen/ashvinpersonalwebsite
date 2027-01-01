@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { brandPhotos } from "@/lib/brand-photos";
 import { fetchNotes } from "@/lib/cleve";
 import { absoluteUrl } from "@/lib/seo";
 
@@ -35,7 +36,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: absoluteUrl("/brand"),
       lastModified: now,
       changeFrequency: "monthly",
-      priority: 0.4,
+      priority: 0.8,
+      images: brandPhotos.map((photo) => absoluteUrl(photo.src)),
     },
     {
       url: absoluteUrl("/diary"),
